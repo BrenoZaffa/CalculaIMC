@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">conteudo1_dia1</string>
+    <string name="peso">Peso:</string>
+    <string name="peso_em_kg">Peso em Kg</string>
+    <string name="altura">Altura:</string>
+    <string name="altura_em_m">Altura em m</string>
+    <string name="imc">IMC:</string>
+    <string name="calcular">Calcular</string>
+    <string name="zero">0.0</string>
+    <string name="limpar">Limpar</string>
+    <string name="peso_invalido">Peso inválido</string>
+    <string name="altura_invalida">Altura inválida</string>
 </resources>

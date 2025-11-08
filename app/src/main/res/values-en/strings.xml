@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">conteudo1_dia1</string>
+    <string name="peso">Weight:</string>
+    <string name="peso_em_kg">Weight in Kg</string>
+    <string name="altura">Height:</string>
+    <string name="altura_em_m">Height in m</string>
+    <string name="imc">BMI:</string>
+    <string name="calcular">Calculate</string>
+    <string name="zero">0.0</string>
+    <string name="limpar">Clear</string>
+    <string name="peso_invalido">Invalid weight</string>
+    <string name="altura_invalida">Invalid height</string>
+</resources>

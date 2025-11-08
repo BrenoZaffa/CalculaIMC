@@ -6,6 +6,7 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import java.text.DecimalFormat
+import java.util.Locale
 import kotlin.math.pow
 
 class MainActivity : AppCompatActivity() {
@@ -43,18 +44,27 @@ class MainActivity : AppCompatActivity() {
         val altura = etAltura.text.toString().toDoubleOrNull()
 
         if(peso == null){
-            etPeso.error = "Peso inválido"
+            etPeso.error = getString(R.string.peso_invalido)
             return
         }
 
         if(altura == null){
-            etAltura.error = "Altura inválida"
+            etAltura.error = getString(R.string.altura_invalida)
             return
         }
 
-        val imc = peso / altura.pow(2)
+        val locale = Locale.getDefault()
+
+        val imc :Double = calculaIMC(peso, altura, locale.language)
 
         tvResultado.text = DecimalFormat("0.00").format(imc)
+    }
+
+    fun calculaIMC(peso: Double, altura: Double, locale: String): Double {
+        if (locale == "en") {
+            return 703 * peso / altura.pow(2)
+        }
+        return peso / altura.pow(2)
     }
 
     private fun btLimparOnClick(){
@@ -62,6 +72,6 @@ class MainActivity : AppCompatActivity() {
         etAltura.text.clear()
         etPeso.error = null
         etAltura.error = null
-        tvResultado.text = "0.0"
+        tvResultado.text = getString(R.string.zero)
     }
 }
