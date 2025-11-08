@@ -5,9 +5,9 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.example.conteudo1_dia1.util.calculaImc
 import java.text.DecimalFormat
 import java.util.Locale
-import kotlin.math.pow
 
 class MainActivity : AppCompatActivity() {
 
@@ -55,16 +55,9 @@ class MainActivity : AppCompatActivity() {
 
         val locale = Locale.getDefault()
 
-        val imc :Double = calculaIMC(peso, altura, locale.language)
+        val imc :Double = calculaImc(peso, altura, locale.language)
 
         tvResultado.text = DecimalFormat("0.00").format(imc)
-    }
-
-    fun calculaIMC(peso: Double, altura: Double, locale: String): Double {
-        if (locale == "en") {
-            return 703 * peso / altura.pow(2)
-        }
-        return peso / altura.pow(2)
     }
 
     private fun btLimparOnClick(){

@@ -1,8 +1,10 @@
 package com.example.conteudo1_dia1
 
+import com.example.conteudo1_dia1.util.calculaImc
 import org.junit.Test
 
 import org.junit.Assert.*
+import java.util.Locale
 
 /**
  * Example local unit test, which will execute on the development machine (host).
@@ -12,6 +14,6 @@ import org.junit.Assert.*
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+        assertTrue("O IMC está correto?", calculaImc(90.0, 1.90, Locale.getDefault().language) in 24.0..25.0)
     }
 }
