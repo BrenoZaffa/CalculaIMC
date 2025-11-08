@@ -12,9 +12,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var etPeso : EditText
     private lateinit var etAltura : EditText
-    private lateinit var btnCalcular : Button
-    private lateinit var btnLimpar : Button
-    private lateinit var tvIMC : TextView
+    private lateinit var btCalcular : Button
+    private lateinit var btLimpar : Button
+    private lateinit var tvResultado : TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,15 +25,15 @@ class MainActivity : AppCompatActivity() {
     private fun init(){
         etPeso = findViewById(R.id.etPeso)
         etAltura = findViewById(R.id.etAltura)
-        btnCalcular = findViewById(R.id.btnCalcular)
-        btnLimpar = findViewById(R.id.btnLimpar)
-        tvIMC = findViewById(R.id.tvIMC)
+        btCalcular = findViewById(R.id.btCalcular)
+        btLimpar = findViewById(R.id.btLimpar)
+        tvResultado = findViewById(R.id.tvResultado)
 
-        btnCalcular.setOnClickListener {
+        btCalcular.setOnClickListener {
             btCalcularOnClick()
         }
 
-        btnLimpar.setOnClickListener {
+        btLimpar.setOnClickListener {
             btLimparOnClick()
         }
     }
@@ -54,7 +54,7 @@ class MainActivity : AppCompatActivity() {
 
         val imc = peso / altura.pow(2)
 
-        tvIMC.text = DecimalFormat("0.00").format(imc)
+        tvResultado.text = DecimalFormat("0.00").format(imc)
     }
 
     private fun btLimparOnClick(){
@@ -62,6 +62,6 @@ class MainActivity : AppCompatActivity() {
         etAltura.text.clear()
         etPeso.error = null
         etAltura.error = null
-        tvIMC.text = "0.0"
+        tvResultado.text = "0.0"
     }
 }
